@@ -1,7 +1,7 @@
 # InsightScan
 
 **Automated article intelligence — scrape, analyze, and score.**  
-82 web articles processed across 15 NLP metrics without touching a single one manually.
+82 web articles analyzed using 12 distinct sentiment and readability measures.
 
 🌐 **Live Demo:** [crazyshubham.github.io/InsightScan](https://crazyshubham.github.io/InsightScan/)
 
@@ -30,7 +30,7 @@ InsightScan is a four-stage automated NLP pipeline that:
 1. **Scrapes** 82 article URLs from `data/Input.xlsx` using BeautifulSoup
 2. **Scores sentiment** using a custom lexicon-based approach (positive/negative word dictionaries)
 3. **Measures readability** using Gunning Fog Index, syllable counts, and 7 custom stopword categories
-4. **Exports** all 15 metrics per article into `data/Output.xlsx`
+4. **Exports** 15 columns per article into `data/Output.xlsx`
 
 ---
 
@@ -47,7 +47,7 @@ InsightScan/
 │
 ├── data/
 │   ├── Input.xlsx          # 82 article URLs (input)
-│   └── Output.xlsx         # Final output with all 15 NLP metrics
+│   └── Output.xlsx         # Final output with 15 columns, including URL ID and URL
 │
 ├── dictionaries/
 │   ├── positive-words.txt
@@ -71,7 +71,9 @@ InsightScan/
 
 ---
 
-## Output Metrics
+## Output columns
+
+The workbook has two source fields, four sentiment scores and nine readability columns. Two readability columns share the same calculation, leaving 12 distinct measures. Both column names are retained for compatibility.
 
 ### Sentiment Analysis
 | Metric | Formula |
